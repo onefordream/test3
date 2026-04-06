@@ -1,0 +1,454 @@
+import React, { useState } from 'react';
+import { 
+  Home, 
+  Wrench, 
+  ImageIcon, 
+  Building2, 
+  Phone, 
+  Mail, 
+  MapPin, 
+  CheckCircle2, 
+  ChevronRight,
+  Menu,
+  X
+} from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  // スムーススクロール用関数
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+  return (
+    <div className="font-sans text-slate-800 bg-amber-50/30">
+      {/* ナビゲーションバー */}
+      <nav className="fixed w-full bg-slate-900 text-white z-50 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => scrollToSection('home')}>
+              <Building2 className="h-8 w-8 text-amber-500 mr-2" />
+              <span className="font-bold text-2xl tracking-wider">ケビン工務店</span>
+            </div>
+            
+            {/* デスクトップメニュー */}
+            <div className="hidden md:flex space-x-8 items-center">
+              <button onClick={() => scrollToSection('concept')} className="hover:text-amber-400 transition-colors">コンセプト</button>
+              <button onClick={() => scrollToSection('services')} className="hover:text-amber-400 transition-colors">サービス</button>
+              <button onClick={() => scrollToSection('works')} className="hover:text-amber-400 transition-colors">施工事例</button>
+              <button onClick={() => scrollToSection('company')} className="hover:text-amber-400 transition-colors">会社概要</button>
+              <button onClick={() => scrollToSection('contact')} className="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-md transition-colors font-medium">
+                お問い合わせ
+              </button>
+            </div>
+
+            {/* モバイルメニューボタン */}
+            <div className="md:hidden flex items-center">
+              <button onClick={toggleMenu} className="text-white hover:text-amber-400 focus:outline-none">
+                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* モバイルメニュー */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-slate-800">
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+              <button onClick={() => scrollToSection('concept')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 hover:text-amber-400">コンセプト</button>
+              <button onClick={() => scrollToSection('services')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 hover:text-amber-400">サービス</button>
+              <button onClick={() => scrollToSection('works')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 hover:text-amber-400">施工事例</button>
+              <button onClick={() => scrollToSection('company')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 hover:text-amber-400">会社概要</button>
+              <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-3 py-2 text-base font-medium text-amber-400 hover:bg-slate-700">お問い合わせ</button>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* ヒーローセクション */}
+      <section id="home" className="relative h-screen flex items-center justify-center">
+        {/* 背景画像 (木目調をイメージしたパターンや建築風景) */}
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center"
+          style={{ 
+            backgroundImage: 'url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80")',
+          }}
+        >
+          {/* ネイビーのオーバーレイ */}
+          <div className="absolute inset-0 bg-slate-900/70 mix-blend-multiply"></div>
+        </div>
+        
+        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            確かな<span className="text-amber-500">技術</span>で、<br />
+            あなたの<span className="text-amber-500">想い</span>を形に。
+          </h1>
+          <p className="text-xl md:text-2xl text-slate-200 mb-10 font-light">
+            地域に根ざした「信頼と実績」のケビン工務店
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <button onClick={() => scrollToSection('contact')} className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-md text-lg font-bold transition-all transform hover:scale-105 shadow-lg">
+              無料相談を予約する
+            </button>
+            <button onClick={() => scrollToSection('works')} className="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-md text-lg font-bold transition-all">
+              施工事例を見る
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* コンセプトセクション */}
+      <section id="concept" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">CONCEPT</h2>
+            <div className="w-20 h-1 bg-amber-600 mx-auto mb-6"></div>
+            <p className="text-xl text-slate-600 font-medium">信頼と実績が築く、一生モノの住まい</p>
+          </div>
+          
+          <div className="flex flex-col md:flex-row items-center gap-12">
+            <div className="w-full md:w-1/2">
+              <img 
+                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                alt="職人の手元" 
+                className="rounded-lg shadow-xl"
+              />
+            </div>
+            <div className="w-full md:w-1/2 space-y-6">
+              <h3 className="text-2xl font-bold text-slate-900 border-l-4 border-amber-600 pl-4">
+                お客様との約束
+              </h3>
+              <p className="text-slate-600 leading-relaxed text-lg">
+                私たちケビン工務店は、創業以来「お客様第一主義」を貫いてきました。
+                家づくりは一生に一度の大きな買い物です。だからこそ、細部にまでこだわり、
+                妥協のない施工をお約束します。
+              </p>
+              <ul className="space-y-4 mt-6">
+                <li className="flex items-start">
+                  <CheckCircle2 className="h-6 w-6 text-amber-600 mr-3 flex-shrink-0 mt-1" />
+                  <span className="text-slate-700 text-lg">厳選された無垢材など、こだわりの自然素材を使用</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="h-6 w-6 text-amber-600 mr-3 flex-shrink-0 mt-1" />
+                  <span className="text-slate-700 text-lg">熟練の職人による、ミリ単位の精度を誇る施工技術</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="h-6 w-6 text-amber-600 mr-3 flex-shrink-0 mt-1" />
+                  <span className="text-slate-700 text-lg">お引き渡し後も安心の、充実したアフターサポート</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* サービス内容セクション */}
+      <section id="services" className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">SERVICES</h2>
+            <div className="w-20 h-1 bg-amber-600 mx-auto mb-6"></div>
+            <p className="text-xl text-slate-600 font-medium">暮らしを豊かにする3つのサービス</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* サービス 1 */}
+            <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border-t-4 border-slate-900">
+              <div className="p-8">
+                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                  <Home className="h-8 w-8 text-amber-700" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">新築注文住宅</h3>
+                <p className="text-slate-600 mb-6">
+                  ご家族のライフスタイルや将来の設計に合わせた、完全自由設計の家づくり。土地探しから資金計画までトータルでサポートいたします。
+                </p>
+                <button className="text-amber-700 font-bold flex items-center hover:text-amber-800 transition-colors">
+                  詳しく見る <ChevronRight className="h-5 w-5 ml-1" />
+                </button>
+              </div>
+            </div>
+
+            {/* サービス 2 */}
+            <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border-t-4 border-slate-900">
+              <div className="p-8">
+                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                  <Wrench className="h-8 w-8 text-amber-700" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">リフォーム・リノベーション</h3>
+                <p className="text-slate-600 mb-6">
+                  愛着のある住まいを、より快適に。水回りのリフォームから、間取り変更を伴う大規模なリノベーションまで、幅広いご要望にお応えします。
+                </p>
+                <button className="text-amber-700 font-bold flex items-center hover:text-amber-800 transition-colors">
+                  詳しく見る <ChevronRight className="h-5 w-5 ml-1" />
+                </button>
+              </div>
+            </div>
+
+            {/* サービス 3 */}
+            <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border-t-4 border-slate-900">
+              <div className="p-8">
+                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                  <Building2 className="h-8 w-8 text-amber-700" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">店舗・施設設計施工</h3>
+                <p className="text-slate-600 mb-6">
+                  コンセプトを具現化する店舗デザイン・施工。カフェ、レストラン、美容室など、集客力と機能性を兼ね備えた魅力的な空間を創り出します。
+                </p>
+                <button className="text-amber-700 font-bold flex items-center hover:text-amber-800 transition-colors">
+                  詳しく見る <ChevronRight className="h-5 w-5 ml-1" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 施工事例セクション */}
+      <section id="works" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">WORKS</h2>
+            <div className="w-20 h-1 bg-amber-600 mx-auto mb-6"></div>
+            <p className="text-xl text-slate-600 font-medium">これまでの施工事例</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { id: 1, title: '木の温もりを感じる平屋', category: '新築', img: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+              { id: 2, title: 'モダンでスタイリッシュな家', category: '新築', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+              { id: 3, title: '光が差し込む広々リビング', category: 'リノベーション', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+              { id: 4, title: 'こだわりのカフェ風キッチン', category: 'リフォーム', img: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+              { id: 5, title: '自然素材を活かした和モダン空間', category: '新築', img: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+              { id: 6, title: '地域に愛されるベーカリー', category: '店舗設計', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+            ].map((work) => (
+              <div key={work.id} className="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                <img 
+                  src={work.img} 
+                  alt={work.title} 
+                  className="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                  <span className="text-amber-400 font-bold text-sm mb-2">{work.category}</span>
+                  <h4 className="text-white text-xl font-bold">{work.title}</h4>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-12 text-center">
+            <button className="bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white px-8 py-3 rounded-md text-lg font-bold transition-colors">
+              施工事例をもっと見る
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 会社概要セクション */}
+      <section id="company" className="py-24 bg-slate-900 text-white relative">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] opacity-10"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">COMPANY</h2>
+            <div className="w-20 h-1 bg-amber-500 mx-auto mb-6"></div>
+            <p className="text-xl text-slate-300 font-medium">会社概要</p>
+          </div>
+
+          <div className="bg-slate-800/80 backdrop-blur-sm rounded-xl p-8 md:p-12 shadow-2xl border border-slate-700 max-w-4xl mx-auto">
+            <table className="w-full text-left border-collapse">
+              <tbody>
+                <tr className="border-b border-slate-700">
+                  <th className="py-4 px-4 w-1/3 text-amber-500 font-medium">会社名</th>
+                  <td className="py-4 px-4 text-slate-200">株式会社ケビン工務店</td>
+                </tr>
+                <tr className="border-b border-slate-700">
+                  <th className="py-4 px-4 w-1/3 text-amber-500 font-medium">代表取締役</th>
+                  <td className="py-4 px-4 text-slate-200">木村 ケビン</td>
+                </tr>
+                <tr className="border-b border-slate-700">
+                  <th className="py-4 px-4 w-1/3 text-amber-500 font-medium">所在地</th>
+                  <td className="py-4 px-4 text-slate-200">
+                    <div className="flex items-start">
+                      <MapPin className="h-5 w-5 mr-2 text-amber-600 flex-shrink-0 mt-0.5" />
+                      <span>〒123-4567<br />東京都建築区木目町 1-2-3<br />ケビンビル 1F</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr className="border-b border-slate-700">
+                  <th className="py-4 px-4 w-1/3 text-amber-500 font-medium">連絡先</th>
+                  <td className="py-4 px-4 text-slate-200">
+                    <div className="flex flex-col space-y-2">
+                      <div className="flex items-center">
+                        <Phone className="h-5 w-5 mr-2 text-amber-600" />
+                        <span>0120-123-456 (フリーダイヤル)</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Mail className="h-5 w-5 mr-2 text-amber-600" />
+                        <span>info@kevin-koumuten.co.jp</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr className="border-b border-slate-700">
+                  <th className="py-4 px-4 w-1/3 text-amber-500 font-medium">設立</th>
+                  <td className="py-4 px-4 text-slate-200">2000年4月</td>
+                </tr>
+                <tr>
+                  <th className="py-4 px-4 w-1/3 text-amber-500 font-medium">事業内容</th>
+                  <td className="py-4 px-4 text-slate-200">注文住宅の設計・施工、リフォーム・リノベーション事業、店舗設計施工</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* お問い合わせセクション */}
+      <section id="contact" className="py-24 bg-amber-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">CONTACT</h2>
+            <div className="w-20 h-1 bg-amber-600 mx-auto mb-6"></div>
+            <p className="text-xl text-slate-600 font-medium">お問い合わせ・ご相談</p>
+            <p className="mt-4 text-slate-600">
+              住まいに関するご質問、お見積もりのご依頼など、お気軽にお問い合わせください。<br />
+              担当者より2営業日以内にご連絡させていただきます。
+            </p>
+          </div>
+
+          <div className="bg-white rounded-xl shadow-lg p-8 md:p-12 border-t-4 border-amber-600">
+            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">お名前 <span className="text-red-500">*</span></label>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    className="w-full px-4 py-3 rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" 
+                    placeholder="山田 太郎"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="kana" className="block text-sm font-medium text-slate-700 mb-1">フリガナ <span className="text-red-500">*</span></label>
+                  <input 
+                    type="text" 
+                    id="kana" 
+                    className="w-full px-4 py-3 rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" 
+                    placeholder="ヤマダ タロウ"
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">メールアドレス <span className="text-red-500">*</span></label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    className="w-full px-4 py-3 rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" 
+                    placeholder="example@mail.com"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1">電話番号</label>
+                  <input 
+                    type="tel" 
+                    id="phone" 
+                    className="w-full px-4 py-3 rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" 
+                    placeholder="090-1234-5678"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="category" className="block text-sm font-medium text-slate-700 mb-1">お問い合わせ種別 <span className="text-red-500">*</span></label>
+                <select 
+                  id="category" 
+                  className="w-full px-4 py-3 rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent bg-white"
+                  required
+                >
+                  <option value="">選択してください</option>
+                  <option value="新築">新築注文住宅について</option>
+                  <option value="リフォーム">リフォーム・リノベーションについて</option>
+                  <option value="店舗">店舗設計について</option>
+                  <option value="その他">その他のお問い合わせ</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1">お問い合わせ内容 <span className="text-red-500">*</span></label>
+                <textarea 
+                  id="message" 
+                  rows={5} 
+                  className="w-full px-4 py-3 rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" 
+                  placeholder="ご質問やご相談内容をご記入ください。"
+                  required
+                ></textarea>
+              </div>
+
+              <div className="text-center pt-4">
+                <button 
+                  type="submit" 
+                  className="bg-slate-900 hover:bg-slate-800 text-white px-12 py-4 rounded-md text-lg font-bold transition-colors w-full md:w-auto shadow-lg"
+                >
+                  送信する
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* フッター */}
+      <footer className="bg-slate-950 text-slate-400 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-slate-800 pb-8">
+            <div>
+              <div className="flex items-center mb-4">
+                <Building2 className="h-6 w-6 text-amber-600 mr-2" />
+                <span className="font-bold text-xl text-white tracking-wider">ケビン工務店</span>
+              </div>
+              <p className="text-sm mb-4">
+                地域に根ざし、信頼と実績で<br />
+                あなたの理想の住まいづくりをサポートします。
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-bold mb-4">リンク</h4>
+              <ul className="space-y-2 text-sm">
+                <li><button onClick={() => scrollToSection('home')} className="hover:text-amber-500 transition-colors">ホーム</button></li>
+                <li><button onClick={() => scrollToSection('concept')} className="hover:text-amber-500 transition-colors">コンセプト</button></li>
+                <li><button onClick={() => scrollToSection('services')} className="hover:text-amber-500 transition-colors">サービス内容</button></li>
+                <li><button onClick={() => scrollToSection('works')} className="hover:text-amber-500 transition-colors">施工事例</button></li>
+                <li><button onClick={() => scrollToSection('company')} className="hover:text-amber-500 transition-colors">会社概要</button></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-bold mb-4">お問い合わせ</h4>
+              <p className="text-sm mb-2">〒123-4567 東京都建築区木目町 1-2-3</p>
+              <p className="text-sm mb-2">TEL: 0120-123-456</p>
+              <p className="text-sm">Email: info@kevin-koumuten.co.jp</p>
+            </div>
+          </div>
+          
+          <div className="text-center pt-8 text-sm">
+            <p>&copy; {new Date().getFullYear()} Kevin Koumuten Co., Ltd. All Rights Reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
